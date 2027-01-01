@@ -31,7 +31,7 @@ from pydantic import (
     StrictStr,
     create_model,
 )
-from typing_extensions import Annotated
+from typing import Annotated
 
 MAX_DEPTH = 16
 
