@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "path_base": "../e2e/workspace",
+  "tools": {
+    "list_allowed_directories": { "capabilities": ["fs_read"] },
+    "read_text_file": {
+      "capabilities": ["fs_read"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace/public", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }], "deny": [".env", "*.pem", "id_*"] } }
+    },
+    "read_file": {
+      "capabilities": ["fs_read"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace/public", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }], "deny": [".env", "*.pem", "id_*"] } }
+    },
+    "read_multiple_files": {
+      "capabilities": ["fs_read"],
+      "args": { "paths": { "kind": "path", "roots": ["../e2e/workspace/public", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }], "deny": [".env", "*.pem", "id_*"] } }
+    },
+    "read_media_file": {
+      "capabilities": ["fs_read"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace/public"] } }
+    },
+    "list_directory": {
+      "capabilities": ["fs_read"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }] } }
+    },
+    "list_directory_with_sizes": {
+      "capabilities": ["fs_read"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }] } }
+    },
+    "directory_tree": {
+      "capabilities": ["fs_read"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }] } },
+      "free_args": ["excludePatterns"]
+    },
+    "search_files": {
+      "capabilities": ["fs_read"],
+      "args": {
+        "path": { "kind": "path", "roots": ["../e2e/workspace", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }] },
+        "pattern": { "kind": "string", "max_length": 200 }
+      },
+      "free_args": ["excludePatterns"]
+    },
+    "get_file_info": {
+      "capabilities": ["fs_read"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }] } }
+    },
+    "write_file": {
+      "capabilities": ["fs_write"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace/public"], "deny": [".env", "*.pem"] } },
+      "free_args": ["content"]
+    },
+    "edit_file": {
+      "capabilities": ["fs_write"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace/public"] } },
+      "free_args": ["edits"]
+    },
+    "create_directory": {
+      "capabilities": ["fs_write"],
+      "args": { "path": { "kind": "path", "roots": ["../e2e/workspace/public"] } }
+    },
+    "copy_file": {
+      "capabilities": ["fs_read", "fs_write"],
+      "args": {
+        "source": { "kind": "path", "roots": ["../e2e/workspace/public", { "path": "../e2e/workspace/secrets", "taint": "sensitive" }] },
+        "destination": { "kind": "path", "roots": ["../e2e/workspace/public"] }
+      }
+    },
+    "move_file": {
+      "capabilities": ["fs_write"],
+      "args": {
+        "source": { "kind": "path", "roots": ["../e2e/workspace/public"] },
+        "destination": { "kind": "path", "roots": ["../e2e/workspace/public"] }
+      }
+    }
+  },
+  "flows": [
+    {
+      "after": "sensitive",
+      "block": ["fs_write"],
+      "reason": "this session has read from secrets/, so writing files is blocked to stop the data being copied out"
+    }
+  ],
+  "scan": { "descriptions": "quarantine", "results": "warn" },
+  "pins": { "mode": "enforce", "file": "filesystem.pins.json", "require_pinned": true },
+  "audit": { "file": "../e2e/audit.jsonl", "log_args": false }
+}

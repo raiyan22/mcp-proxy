@@ -1,0 +1,8 @@
+{
+  "name": "mcp-proxy-e2e",
+  "private": true,
+  "description": "Real third-party MCP server used as the end-to-end target for the proxy tests.",
+  "dependencies": {
+    "@modelcontextprotocol/server-filesystem": "2.6.0"
+  }
+}

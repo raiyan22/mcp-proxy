@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Node (the real MCP server used by the end-to-end tests; `npm install` in e2e/)
+e2e/node_modules/
+
+# Runtime state written by the proxy
+e2e/audit.jsonl
+policies/*.pins.json
+*.jsonl
+
+# Secrets / env
+.env

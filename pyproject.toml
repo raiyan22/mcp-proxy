@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-sandbox"
+version = "0.1.0"
+description = "A policy-enforcing stdio proxy that sits between an AI agent and an MCP server."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Md Raiyanul Islam" }]
+license = { file = "LICENSE" }
+keywords = ["mcp", "model-context-protocol", "ai-security", "confused-deputy", "tool-poisoning"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Typing :: Typed",
+]
+dependencies = ["pydantic>=2.6,<3"]
+
+[project.optional-dependencies]
+yaml = ["pyyaml>=6"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+mcp-sandbox = "mcp_sandbox.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcp_sandbox = ["py.typed"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
